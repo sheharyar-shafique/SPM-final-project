@@ -1,0 +1,53 @@
+name: CI
+
+# Runs on every push to a feature/bugfix branch and to main,
+# and on every pull request that targets main.
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "bugfix/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-checks:
+    name: PHP lint and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring
+          coverage: none
+
+      - name: Lint every PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" || status=1
+          done < <(find . -name '*.php' -not -path './.git/*' -print0)
+          exit $status
+
+      - name: Run automated tests
+        run: |
+          shopt -s nullglob
+          tests=(tests/*Test.php)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "No test files in tests/ yet."
+            exit 0
+          fi
+          status=0
+          for test in "${tests[@]}"; do
+            echo "::group::$test"
+            php "$test" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
