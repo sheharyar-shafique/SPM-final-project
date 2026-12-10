@@ -1,0 +1,61 @@
+/* Feature cards: 4 columns on desktop, 2 on tablet, 1 on phones. */
+
+.features {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.feature-card {
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--green-tint);
+    color: var(--green-dark);
+}
+
+.feature-card:nth-child(even) .feature-icon {
+    background: var(--amber-tint);
+    color: #8a5a00;
+}
+
+.feature-card p {
+    margin-top: var(--space-2);
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+}
+
+@media (max-width: 1023px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
